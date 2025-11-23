@@ -1,0 +1,21 @@
+<img src="/img/Banner3.jpg" alt="drone" class="banner-img" onload="this.classList.add('loaded')">
+
+
+<section class="Productos">
+    <div class="container">
+
+    <h2 class="section-title fade-in">Nuestros drones</h2>
+
+    <div class="grid productos-grid">
+        @for (producto of productos; track producto.id) {
+        <article class="producto card slide-up" aria-labelledby="{{ 'p' + producto.id }}">
+        <img [src]="producto.imagen" [alt]="producto.nombre">
+        <h3 id="{{ 'p' + producto.id }}">{{ producto.nombre }}</h3>
+        <p>{{ producto.descripcion }}</p>
+        <button>Ver más</button>
+        </article>
+    }
+    </div>
+
+    </div>
+</section>

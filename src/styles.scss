@@ -1,1 +1,84 @@
-/* You can add global styles to this file, and also import other style files */
+/* =============== BASE =============== */
+:root{
+--bg-dark: #0e141a;
+--panel-dark: #121722;
+--muted: #9fb6cf;
+--accent: #00aaff;
+--card: #17202a;
+
+--bg-light: #fafbfd;
+--panel-light: #ffffff;
+--muted-light: #4b5563;
+--accent-light: #0077cc;
+--card-light: #f3f6fb;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+margin:0;
+font-family: "Segoe UI", Roboto, Arial, sans-serif;
+background:var(--bg-dark);
+color: #e6f1fb;
+-webkit-font-smoothing:antialiased;
+transition: background .45s ease, color .45s ease;
+}
+
+h2, h3 {
+color: #00b3ff;
+text-align: center;
+}
+
+.container{
+width:min(1100px, 92%);
+margin:0 auto;
+}
+
+/* NAVEGACION */
+.main-nav{
+    display:flex;
+    gap:18px;
+    align-items:center}
+.main-nav a{
+    color:var(--muted);
+    text-decoration:none;
+    font-weight:600;padding:8px 6px;
+    border-radius:6px;transition:color .25s, background .25s}
+.main-nav a:hover{
+    color:var(--accent);
+    background:rgba(255,255,255,0.02)}
+
+/* TEMA DE CAMBIO*/
+.theme-toggle{
+    background:transparent;
+    border:0;color:var(--muted);
+    font-size:1.2rem;cursor:pointer;
+    padding:8px 6px;border-radius:6px}
+.theme-toggle:focus{
+    outline:2px solid rgba(0,170,255,.25)}
+
+/* =============== MODO CLARO =============== */
+body.light-mode{
+background:var(--bg-light);
+color:var(--muted-light);
+}
+body.light-mode .site-header{background:var(--panel-light)}
+body.light-mode .brand-title{color:var(--accent-light)}
+body.light-mode .main-nav a{color:var(--muted-light)}
+body.light-mode .card{background:var(--card-light);box-shadow:0 6px 18px rgba(20,40,60,.06)}
+body.light-mode .form-feedback{color:#0b6a9a}
+body.light-mode .back-to-top{background:var(--accent-light)}
+
+/* =============== RESPONSIVO =============== */
+@media (max-width: 900px){
+.brand-title{display:none}
+.menu-btn{display:block}
+.main-nav{position:fixed;right:0;top:68px;background:var(--panel-dark);width:220px;height:calc(100% - 68px);flex-direction:column;padding:18px;gap:8px;transform:translateX(100%);transition:transform .28s ease}
+.main-nav a{padding:10px;border-radius:8px}
+.main-nav.open{transform:translateX(0)}
+}
+@media (max-width: 520px){
+.hero h1{font-size:1.5rem}
+.hero p{font-size:.98rem}
+.producto img{height:140px}
+}
